@@ -52,4 +52,4 @@ Look for a final `PASS` and a zero exit code. If the testbench writes a waveform
 
 Source lives in `rtl/`, tests in `tb/`, and programs in `firmware/`. Keep automation in `scripts/`, board constraints in `fpga/` and reviewed results in `reports/`. Use `build/` for generated files.
 
-Maintainer · Dhinakaran S
+Done by · Dhinakaran S
