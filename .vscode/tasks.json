@@ -1,0 +1,99 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Verilog: Compile and Simulate",
+            "type": "shell",
+            "command": "call D:\\oss-cad-suite\\environment.bat && iverilog -g2012 -Wall -o simulation.vvp \"${fileBasenameNoExtension}.v\" \"${fileBasenameNoExtension}_tb.v\" && vvp simulation.vvp",
+            "options": {
+                "cwd": "${fileDirname}",
+                "shell": {
+                    "executable": "cmd.exe",
+                    "args": ["/d", "/c"]
+                }
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            }
+        },
+        {
+            "label": "Verilog: Open GTKWave",
+            "type": "shell",
+            "command": "call D:\\oss-cad-suite\\environment.bat && gtkwave wave.vcd",
+            "options": {
+                "cwd": "${fileDirname}",
+                "shell": {
+                    "executable": "cmd.exe",
+                    "args": ["/d", "/c"]
+                }
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            }
+        },
+        {
+            "label": "Verilog: Compile + Simulate + GTKWave",
+            "type": "shell",
+            "command": "call D:\\oss-cad-suite\\environment.bat && iverilog -g2012 -Wall -o simulation.vvp \"${fileBasenameNoExtension}.v\" \"${fileBasenameNoExtension}_tb.v\" && vvp simulation.vvp && gtkwave wave.vcd",
+            "options": {
+                "cwd": "${fileDirname}",
+                "shell": {
+                    "executable": "cmd.exe",
+                    "args": ["/d", "/c"]
+                }
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            }
+        },
+        {
+            "label": "Verilog: Lint",
+            "type": "shell",
+            "command": "call D:\\oss-cad-suite\\environment.bat && set \"VERILATOR_ROOT=D:\\oss-cad-suite\\share\\verilator\" && verilator_bin.exe --lint-only -Wall \"${fileBasename}\"",
+            "options": {
+                "cwd": "${fileDirname}",
+                "shell": {
+                    "executable": "cmd.exe",
+                    "args": ["/d", "/c"]
+                }
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            }
+        },
+        {
+            "label": "Verilog: Yosys Synthesis",
+            "type": "shell",
+            "command": "call D:\\oss-cad-suite\\environment.bat && yosys -p \"read_verilog -sv ${fileBasename}; synth -top ${fileBasenameNoExtension}; stat\"",
+            "options": {
+                "cwd": "${fileDirname}",
+                "shell": {
+                    "executable": "cmd.exe",
+                    "args": ["/d", "/c"]
+                }
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            }
+        }
+    ]
+}

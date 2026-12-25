@@ -1,0 +1,38 @@
+VCD info: dumpfile cpu.vcd opened for output.
+pc=00000000 instr=00a00293 we=1 rd=5 wb=0000000a store=0
+pc=00000004 instr=01400313 we=1 rd=6 wb=00000014 store=0
+pc=00000008 instr=006283b3 we=1 rd=7 wb=0000001e store=0
+pc=0000000c instr=00702023 we=0 rd=0 wb=00000000 store=1
+pc=00000010 instr=00002403 we=1 rd=8 wb=0000001e store=0
+pc=00000014 instr=0000006f we=0 rd=0 wb=00000018 store=0
+pc=00000014 instr=0000006f we=0 rd=0 wb=00000018 store=0
+PASS demo: x5=10 x6=20 x7=30 RAM[0]=30 x8=30 PC=0x14
+pc=00000000 instr=00200093 we=1 rd=1 wb=00000002 store=0
+pc=00000004 instr=fff08093 we=1 rd=1 wb=00000001 store=0
+pc=00000008 instr=fe009ee3 we=0 rd=29 wb=00000004 store=0
+pc=00000004 instr=fff08093 we=1 rd=1 wb=00000000 store=0
+pc=00000008 instr=fe009ee3 we=0 rd=29 wb=00000004 store=0
+pc=0000000c instr=0080016f we=1 rd=2 wb=00000010 store=0
+pc=00000014 instr=02100193 we=1 rd=3 wb=00000021 store=0
+pc=00000018 instr=00018267 we=1 rd=4 wb=0000001c store=0
+pc=00000020 instr=123452b7 we=1 rd=5 wb=12345000 store=0
+pc=00000024 instr=00001317 we=1 rd=6 wb=00001024 store=0
+pc=00000028 instr=0ff0000f we=0 rd=0 wb=00000000 store=0
+pc=0000002c instr=fff00013 we=0 rd=0 wb=ffffffff store=0
+PASS control flow, links, U-type, FENCE and x0
+pc=00000000 instr=fff00093 we=1 rd=1 wb=ffffffff store=0
+pc=00000004 instr=00102023 we=0 rd=0 wb=00000000 store=1
+pc=00000008 instr=08000113 we=1 rd=2 wb=00000080 store=0
+pc=0000000c instr=002000a3 we=0 rd=1 wb=00000001 store=1
+pc=00000010 instr=00100183 we=1 rd=3 wb=ffffff80 store=0
+pc=00000014 instr=00104203 we=1 rd=4 wb=00000080 store=0
+pc=00000018 instr=00001283 we=1 rd=5 wb=ffff80ff store=0
+pc=0000001c instr=00005303 we=1 rd=6 wb=000080ff store=0
+pc=00000020 instr=000013b7 we=1 rd=7 wb=00001000 store=0
+pc=00000024 instr=23438393 we=1 rd=7 wb=00001234 store=0
+pc=00000028 instr=00701123 we=0 rd=2 wb=00000002 store=1
+pc=0000002c instr=00002403 we=1 rd=8 wb=123480ff store=0
+PASS all eight load/store operations
+pc=00000000 instr=1000006f we=0 rd=0 wb=00000004 store=0
+PASS 9 fault scenarios; 32 successful instruction cycles
+tb/rv32i_tb.sv:135: $finish called at 620000 (1ps)

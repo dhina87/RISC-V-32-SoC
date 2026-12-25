@@ -1,0 +1,11 @@
+rtl/alu32.sv
+rtl/alu_decoder.sv
+rtl/branch_unit.sv
+rtl/dmem.sv
+rtl/imem.sv
+rtl/imm_gen.sv
+rtl/main_decoder.sv
+rtl/pc32.sv
+rtl/regfile32.sv
+rtl/rv32i_core.sv
+rtl/rv32i_top.sv

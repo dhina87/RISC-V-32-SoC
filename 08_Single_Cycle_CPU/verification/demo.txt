@@ -1,0 +1,10 @@
+VCD info: dumpfile cpu.vcd opened for output.
+pc=00000000 instr=00a00293 we=1 rd=5 wb=0000000a store=0
+pc=00000004 instr=01400313 we=1 rd=6 wb=00000014 store=0
+pc=00000008 instr=006283b3 we=1 rd=7 wb=0000001e store=0
+pc=0000000c instr=00702023 we=0 rd=0 wb=00000000 store=1
+pc=00000010 instr=00002403 we=1 rd=8 wb=0000001e store=0
+pc=00000014 instr=0000006f we=0 rd=0 wb=00000018 store=0
+pc=00000014 instr=0000006f we=0 rd=0 wb=00000018 store=0
+PASS demo: x5=10 x6=20 x7=30 RAM[0]=30 x8=30 PC=0x14
+tb/rv32i_tb.sv:80: $finish called at 80000 (1ps)

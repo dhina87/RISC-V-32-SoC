@@ -1,0 +1,2 @@
+PASS hazard_unit: 4096 checks
+tb/hazard_tb.sv:31: $finish called at 4096000 (1ps)

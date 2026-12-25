@@ -1,0 +1,62 @@
+# Local build and simulation outputs
+/build/
+/sim_build/
+obj_dir/
+*.vvp
+*.vcd
+*.fst
+*.wlf
+*.ghw
+work/
+transcript
+vsim.wlf
+
+# Generated firmware artifacts. Keep ROM initialization files trackable.
+*.o
+*.elf
+*.bin
+*.map
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# FPGA tool working directories
+.Xil/
+*.jou
+*.runs/
+*.cache/
+*.sim/
+*.gen/
+*.hw/
+*.ip_user_files/
+
+# Local editor and operating system files
+*.swp
+*~
+.DS_Store
+Thumbs.db
+# Additional simulation outputs
+*.lxt
+*.lxt2
+*.blif
+*.yslog
+
+# Temporary files
+*.tmp
+*.bak
+*.exe
+
+# Windows files
+Desktop.ini
+
+# Local VS Code settings
+.vscode/settings.json
+
+# Accidental GTKWave file
+/gtkwave
+
+# Automatically generated synthesis logs
+*.log

@@ -1,0 +1,7 @@
+VCD info: dumpfile pipeline.vcd opened for output.
+PASS demo: x5=10 x6=20 x7=30 x8=30 RAM[0]=30, 6 retired in 10 cycles
+PASS hazards: 3 load-use stalls, 1 redirect, x7=4
+PASS branches, links, false-stall checks and all load/store widths
+PASS nine fault scenarios
+PASS 30 programs, 1064 retirements compared against single-cycle CPU
+tb/pipeline_tb.sv:185: $finish called at 12561000 (1ps)
