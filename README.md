@@ -46,4 +46,4 @@ Use one numbered directory per build. The stages preserve their own module versi
 
 The design uses a local zero-wait interconnect. Software polls the timer and UART. The core halts on traps and has no privileged interrupt handler. ISA certification and physical FPGA validation are outside the reported results.
 
-Maintainer · Dhinakaran S
+Done by · Dhinakaran S
