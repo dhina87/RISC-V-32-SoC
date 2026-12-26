@@ -1,0 +1,5 @@
+read_verilog -sv rtl/gpio32.sv
+hierarchy -check -top gpio32
+synth -top gpio32
+check -assert
+stat

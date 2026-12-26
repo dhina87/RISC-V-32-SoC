@@ -1,0 +1,5 @@
+read_verilog -sv rtl/timer32.sv
+hierarchy -check -top timer32
+synth -top timer32
+check -assert
+stat

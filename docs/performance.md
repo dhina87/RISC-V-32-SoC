@@ -1,29 +1,27 @@
-# Performance and implementation results
+# Pipeline performance
 
-[Verification plan](verification_plan.md) · [Architecture](architecture.md)
+![CPI, efficiency and cycle contributions](images/benchmark_comparison.png)
 
-No measurements yet. The proposed 50 MHz system clock corresponds to a 20 ns period. It is a design goal.
+The seven [benchmark rows](../11_Benchmarks/verification/expected.csv) match the reported Windows run. Aggregate CPI is total cycles divided by total retired instructions. IPC is its reciprocal. For this single-issue design, throughput efficiency is IPC divided by one instruction per clock.
 
-| Metric | Measurement or calculation | Result |
-| --- | --- | --- |
-| FIFO regression | Passed tests / executed tests, depth and seed | Pending |
-| CPU cycles per instruction | Measured cycles / retired instructions | Pending |
-| APB latency | Setup plus access cycles, including waits | Pending |
-| UART payload rate | Completed payload bytes / elapsed seconds | Pending |
-| Synthesis resources | Cells by type or mapped LUTs, registers and RAM blocks | Pending |
-| Timing | Worst setup and hold slack in ns, with target and constraints | Pending |
+| Workload | Cycles | Retired | Stalls | Redirects | CPI | IPC |
+|---|---:|---:|---:|---:|---:|---:|
+| independent | 771 | 641 | 0 | 63 | 1.20281 | 0.83139 |
+| dependent | 771 | 641 | 0 | 63 | 1.20281 | 0.83139 |
+| load_use | 451 | 257 | 64 | 63 | 1.75486 | 0.56984 |
+| scheduled | 387 | 257 | 0 | 63 | 1.50584 | 0.66408 |
+| branch | 515 | 257 | 0 | 127 | 2.00389 | 0.49903 |
+| fibonacci | 284 | 202 | 0 | 39 | 1.40594 | 0.71127 |
+| bubble_sort | 1248 | 886 | 120 | 119 | 1.40858 | 0.70994 |
+| **Total** | **4427** | **3141** | **184** | **537** | **1.40942** | **0.70951** |
 
-## How to collect results
+The cycle total equals 3,141 retirements + 184 stalls + 1,074 redirect cycles + 28 pipeline fill cycles. Redirects cost 24.26% of this run. Scheduling an independent operation between a load and its consumer saved 64 cycles, a 14.19% reduction. The independent and dependent loops both took 771 cycles despite 64 versus 512 forwarded operands.
 
-1. Record the Git commit, tool versions, top module, parameters and exact commands.
-2. Run the [functional tests](verification_plan.md) first. For CPU benchmarks specify the program, start and stop markers and whether reset and pipeline fill are excluded.
-3. For an initial FIFO estimate, run the following from the project root once the RTL exists.
+## Integration workloads
 
-```powershell
-yosys -p "read_verilog -sv rtl/peripherals/fifo/sync_fifo.sv; synth -top sync_fifo; check; stat"
-```
+| Demo | Cycles | Retired | Stalls | Redirects |
+|---|---:|---:|---:|---:|
+| Assembly | 25,033 | 10,466 | 4,859 | 4,852 |
+| C | 25,048 | 12,558 | 4,166 | 4,160 |
 
-4. Save a reviewed summary in reports/synthesis. Generic cell counts do not establish FPGA utilization or achievable clock speed.
-5. For timing, select a device and speed grade or a cell library and corner. Constrain clocks and I/O, check unconstrained paths and record the timing stage and critical path in reports/timing.
-
-A continuously busy 115200-baud 8N1 link carries at most 11,520 payload bytes per second at the nominal rate. Use this as a sanity check when interpreting measured throughput.
+Both demos poll peripherals. The counts include waiting for the timer and UART. These measurements describe simulated workloads. They do not measure board throughput or power.

@@ -1,25 +1,18 @@
-# Memory map
+# Address spaces
 
-[Architecture](architecture.md) · [Peripheral registers](register_map.md)
+All addresses are byte addresses. The same number can select ROM on instruction fetch and RAM or I/O on a data access.
 
-Proposed 32-bit byte addresses, little-endian, with inclusive bounds.
+| Port | Range | Capacity |
+|---|---|---|
+| 16_SoC instruction | 0x000–0x0FF | 256 B |
+| 17_Firmware instruction | 0x000–0x3FF | 1 KiB |
+| Data RAM in both | 0x000–0x0FF | 256 B |
+| UART | 0x100–0x1FF | Two implemented words |
+| GPIO | 0x200–0x2FF | Six implemented words |
+| Timer | 0x300–0x3FF | Five implemented words |
 
-| Region | First address | Last address | Size | Access |
-| --- | --- | --- | --- | --- |
-| Instruction ROM | 0x00000000 | 0x00003FFF | 16 KiB | Fetch only |
-| Data RAM | 0x10000000 | 0x10003FFF | 16 KiB | Read and write |
-| UART | 0x40000000 | 0x40000FFF | 4 KiB | APB3 |
-| GPIO | 0x40001000 | 0x40001FFF | 4 KiB | APB3 |
-| Timer | 0x40002000 | 0x40002FFF | 4 KiB | APB3 |
-| SPI | 0x40003000 | 0x40003FFF | 4 KiB | APB3 |
+![Data address decoding](images/memory_map.png)
 
-## Decoder rules
+RAM supports aligned byte, halfword and word operations. Initialize each RAM location before reading. Only aligned LW and SW may reach peripheral registers. Unimplemented offsets, unsupported directions and unmapped addresses fault. The full page address is decoded so high addresses do not alias low peripherals.
 
-- Check the full address range before extracting an index. Each memory contains 4096 words. Use bits 13 through 2 for the word index.
-- Require four-byte instruction alignment. RAM permits naturally aligned byte, halfword and word operations. Use byte enables for partial writes.
-- Accept only aligned 32-bit peripheral accesses. Decode the complete 12-bit offset inside the selected window. Unlisted offsets return an error.
-- Reject unmapped or misaligned requests without modifying state. For example, 0x10003FFC is the last legal RAM word and 0x10004000 is outside RAM.
-
-## Firmware layout
-
-Place the reset entry at zero and initialize the downward-growing stack pointer to 0x10004000. Decrement it before the first store. The first assembly demo can construct constants in registers. Before running C code, provide a way to initialize RAM data and read constants, since this design has no data port to ROM. One simulation option is a separate RAM initialization image for .data and .rodata, with startup code clearing .bss.
+The [register guide](register_map.md) lists individual words. The [C demo](firmware.md) reserves three RAM words and uses a descending stack.

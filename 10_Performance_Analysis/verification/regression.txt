@@ -1,0 +1,12 @@
+VCD info: dumpfile performance.vcd opened for output.
+run=0 cycles=10 retired=6 stalls=0 redirects=1 CPI=1.667 IPC=0.600
+PASS demo: x5=10 x6=20 x7=30 x8=30 RAM[0]=30, 6 retired in 10 cycles
+run=1 cycles=21 retired=12 stalls=3 redirects=1 CPI=1.750 IPC=0.571
+PASS hazards: 3 load-use stalls, 1 redirect, x7=4
+run=2 cycles=22 retired=12 stalls=0 redirects=3 CPI=1.833 IPC=0.545
+run=3 cycles=8 retired=4 stalls=0 redirects=0 CPI=2.000 IPC=0.500
+run=4 cycles=16 retired=12 stalls=0 redirects=0 CPI=1.333 IPC=0.750
+PASS branches, links, false-stall checks and all load/store widths
+PASS nine fault scenarios
+PASS 30 programs, 1064 retirements compared against single-cycle CPU
+tb/perf_tb.sv:216: $finish called at 12561000 (1ps)

@@ -1,0 +1,5 @@
+read_verilog -sv rtl/uart_baud.sv rtl/uart_tx.sv rtl/uart_rx.sv rtl/uart.sv
+hierarchy -check -top uart
+synth -top uart
+check -assert
+stat

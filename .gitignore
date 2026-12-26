@@ -60,3 +60,45 @@ Desktop.ini
 
 # Automatically generated synthesis logs
 *.log
+
+# ==========================================
+# RV32I SoC v2.0 - Additional build outputs
+# ==========================================
+
+# Nested build directories
+build/
+sim_build/
+
+# Generated FPGA netlists
+/16_SoC/soc.json
+/16_SoC/cpu.json
+/16_SoC/timing.json
+
+# Generated firmware ROM
+/17_Firmware/program.hex
+
+# FPGA implementation outputs
+*.bit
+*.asc
+*.config
+*.svf
+*.jed
+
+# Additional simulation outputs
+*.vpd
+*.vdb
+*.vstf
+
+# Compiler intermediate files
+*.out
+*.d
+*.a
+
+# Temporary archives
+*.zip
+*.7z
+*.rar
+
+# Additional editor files
+*.code-workspace
+.vscode/ipch/

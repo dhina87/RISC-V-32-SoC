@@ -1,0 +1,6 @@
+*.log
+*.vcd
+*.vvp
+obj_dir/
+soc.json
+/timing.json
